@@ -15,6 +15,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { SkillUniverse } from "@/components/skill-universe";
 import { JourneyTimeline } from "@/components/journey-timeline";
 import { SportStory } from "@/components/sport-story";
+import { Projects } from "@/components/projects";
 import { useLanguage } from "@/lib/use-language";
 
 export function Portfolio({ cvAvailable }: { cvAvailable: boolean }) {
@@ -184,6 +185,8 @@ export function Portfolio({ cvAvailable }: { cvAvailable: boolean }) {
             </div>
           </article>
         </section>
+
+        <Projects content={c.projects} />
 
         <section
           id="skills"

@@ -31,6 +31,7 @@ Alle website-inhoud staat in **[`data/content.ts`](data/content.ts)**. Je hoeft 
 | Naam, e-mail, LinkedIn en GitHub       | `profile`                         |
 | Beschikbaarheidsbadge verbergen        | `profile.availableForWork: false` |
 | Introductie                            | `hero`                            |
+| Projecten, screenshots en links         | `projects`                        |
 | Persoonlijke introductie               | `about`                           |
 | Stageperiode en technische basis       | `internship`                      |
 | Skills toevoegen of verwijderen        | `skills.groups[].items`           |
@@ -49,6 +50,23 @@ De **EN/NL-knop** naast de themawisselaar vertaalt de website direct, ook op mob
 Beide versies staan in `data/content.ts`: **`content`** bevat Nederlands en **`englishContent`** bevat Engels. Pas teksten en periodes in beide objecten aan. Voeg je een skillcategorie, baan of hobby toe? Werk dan ook de Engelse lijst bij. Gedeelde gegevens zoals e-mail, profiel-URL’s en de bestaande skilllijsten worden overgenomen uit de Nederlandse versie via `...content`.
 
 De teksten zijn vooraf vertaald: er is geen externe vertaaldienst of API nodig. Zonder JavaScript toont de statische site Nederlands.
+
+### Projecten toevoegen
+
+De sectie **Projecten** staat na de introductie en is bereikbaar via de navigatie.
+TypeFlow heeft een echte screenshot van de publieke oefenomgeving, links naar de
+website en het scorebord, technologielabels en uitklapbare uitleg over functies en
+techniek. De privérepository krijgt geen GitHub-link. Alle tekst staat in
+`projects` in beide taalversies van `data/content.ts`; de Engelse versie neemt
+gedeelde links, afbeeldingen en technologieën over uit de Nederlandse versie.
+
+Voeg een project toe aan beide `projects.items`-lijsten, met een unieke `id` en
+een afbeelding in `public/projects/`. Geef de echte afmetingen en een passende
+alt-tekst op. Bestandslinks krijgen automatisch het ingestelde GitHub Pages-pad.
+De kaarten gebruiken de bestaande kleuren, knoppen, thema's en scrollanimaties.
+De extra uitleg werkt met een native `details`-element, ook met toetsenbord en
+zonder JavaScript. De component en stijlen staan in `components/projects.tsx`
+en `components/projects.css`.
 
 ### CV toevoegen
 

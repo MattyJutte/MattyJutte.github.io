@@ -3,7 +3,7 @@ export const content = {
   meta: {
     title: "Matty Jutte — Software Engineering student",
     description:
-      "Hoi, ik ben Matty. Student Software Engineering aan De Haagse Hogeschool en stagiair bij Competa IT BV. Maak kennis met mij en ontdek mijn skills en ervaring.",
+      "Hoi, ik ben Matty. Student Software Engineering en stagiair bij Competa IT BV. Ontdek mijn projecten, zoals typetrainer TypeFlow, mijn skills en ervaring.",
   },
   profile: {
     name: "Matty Jutte",
@@ -27,6 +27,7 @@ export const content = {
   },
   navigation: [
     { label: "Over mij", href: "#over-mij" },
+    { label: "Projecten", href: "#projecten" },
     { label: "Skills", href: "#skills" },
     { label: "Ervaring", href: "#ervaring" },
     { label: "Contact", href: "#contact" },
@@ -118,8 +119,56 @@ export const content = {
       "postman",
     ],
   },
-  skills: {
+  projects: {
     number: "02",
+    eyebrow: "VAN IDEE NAAR APPLICATIE",
+    title: "Wat ik bouw.",
+    description:
+      "Eigen projecten waarin de interface, de logica en de data samenkomen.",
+    websiteLabel: "Probeer TypeFlow",
+    leaderboardLabel: "Bekijk het scorebord",
+    detailsLabel: "Meer over dit project",
+    items: [
+      {
+        id: "typeflow",
+        title: "TypeFlow",
+        category: "Full-stack webapplicatie",
+        description:
+          "Een Nederlandstalige typetrainer met interactieve typebegeleiding, persoonlijke statistieken en multiplayer-races.",
+        image: {
+          src: "/projects/typeflow.webp",
+          alt: "De oefenomgeving van TypeFlow met een Nederlandse oefentekst, een virtueel toetsenbord en handen voor vingerbegeleiding.",
+          width: 1440,
+          height: 1080,
+          caption: "De oefenomgeving van TypeFlow",
+        },
+        websiteUrl: "https://www.typeflow.nl/",
+        leaderboardUrl: "https://www.typeflow.nl/leaderboard",
+        technologies: ["React", "TypeScript", "Supabase", "Vite"],
+        features: [
+          { icon: "keyboard", text: "Leren typen met tien vingers" },
+          { icon: "activity", text: "Inzicht in snelheid en nauwkeurigheid" },
+          { icon: "people", text: "Samen racen, ook in privékamers" },
+        ],
+        details: [
+          {
+            title: "Oefenen op je eigen tempo",
+            text: "Typ een Nederlandse tekst of oefen één minuut. Het virtuele toetsenbord en de zelfgemaakte SVG-handen laten zien welke vingers je gebruikt. Je kunt zonder account beginnen en je resultaten lokaal bewaren. Met een account krijg je een online geschiedenis en een persoonlijk dashboard.",
+          },
+          {
+            title: "Samen aan de start",
+            text: "Race met maximaal vijf deelnemers via matchmaking of een privékamer met een uitnodigingslink of code. Voortgang, posities en WPM worden live bijgewerkt. Zonder account kun je tegen bots oefenen. Overgebleven fouten tellen mee in de gecorrigeerde WPM; racegeschiedenis blijft gescheiden van gewone oefeningen.",
+          },
+          {
+            title: "Van toetsaanslag tot resultaat",
+            text: "De React- en TypeScript-frontend draait op Vercel. Supabase verzorgt accounts, PostgreSQL, avatars en realtime race-updates. Oefeningen en races delen dezelfde typelogica en WPM-berekening. Edge Functions valideren type-events op de server; databaseacties en Row Level Security regelen de toegang tot kamers en resultaten. Verbindingsherstel houdt de gezamenlijke start intact. De applicatie heeft geautomatiseerde tests met Vitest, Testing Library, PGlite en Playwright.",
+          },
+        ],
+      },
+    ],
+  },
+  skills: {
+    number: "03",
     eyebrow: "MIJN GEREEDSCHAPSKIST",
     title: "De techniek achter het werk.",
     description:
@@ -193,7 +242,7 @@ export const content = {
     ],
   },
   experience: {
-    number: "03",
+    number: "04",
     eyebrow: "ELKE STAP TELT",
     title: "Mijn pad tot nu toe.",
     description:
@@ -260,7 +309,7 @@ export const content = {
     ],
   },
   personal: {
-    number: "04",
+    number: "05",
     eyebrow: "EVEN WEG VAN HET SCHERM. OF JUIST NIET.",
     title: "Meer dan alleen code.",
     description:
@@ -362,7 +411,7 @@ export const content = {
     ],
   },
   contact: {
-    number: "05",
+    number: "06",
     eyebrow: "EEN GOED GESPREK IS EEN MOOI BEGIN",
     title: "Laten we kennismaken.",
     description:
@@ -392,7 +441,7 @@ export const englishContent: SiteContent = {
   meta: {
     title: "Matty Jutte — Software Engineering student",
     description:
-      "Hi, I'm Matty. A Software Engineering student at The Hague University of Applied Sciences and an intern at Competa IT BV. Get to know me and explore my skills and experience.",
+      "Hi, I'm Matty. A Software Engineering student and an intern at Competa IT BV. Explore my projects, including typing trainer TypeFlow, my skills and experience.",
   },
   profile: {
     ...content.profile,
@@ -404,6 +453,7 @@ export const englishContent: SiteContent = {
   },
   navigation: [
     { label: "About me", href: "#over-mij" },
+    { label: "Projects", href: "#projecten" },
     { label: "Skills", href: "#skills" },
     { label: "Experience", href: "#ervaring" },
     { label: "Contact", href: "#contact" },
@@ -485,6 +535,51 @@ export const englishContent: SiteContent = {
     periodLabel: "Internship period",
     period: "31 August 2026 — present",
     stackLabel: "My technical foundation",
+  },
+  projects: {
+    ...content.projects,
+    eyebrow: "FROM IDEA TO APPLICATION",
+    title: "What I build.",
+    description:
+      "Personal projects that bring the interface, the logic and the data together.",
+    websiteLabel: "Try TypeFlow",
+    leaderboardLabel: "View the leaderboard",
+    detailsLabel: "More about this project",
+    items: [
+      {
+        ...content.projects.items[0],
+        category: "Full-stack web application",
+        description:
+          "A Dutch typing trainer with interactive finger guidance, personal statistics and multiplayer races.",
+        image: {
+          ...content.projects.items[0].image,
+          alt: "TypeFlow's practice screen with a Dutch exercise text, a virtual keyboard and hands showing which fingers to use.",
+          caption: "TypeFlow's practice screen",
+        },
+        features: [
+          {
+            icon: "keyboard",
+            text: "Learn to touch type with all ten fingers",
+          },
+          { icon: "activity", text: "Track speed and accuracy" },
+          { icon: "people", text: "Race together, including in private rooms" },
+        ],
+        details: [
+          {
+            title: "Practise at your own pace",
+            text: "Type a Dutch text or practise for one minute. The virtual keyboard and custom SVG hands show which fingers to use. Start without an account and save results locally. An account adds an online history and a personal dashboard.",
+          },
+          {
+            title: "At the starting line together",
+            text: "Race with up to five participants through matchmaking or a private room with an invitation link or code. Progress, positions and WPM update live. Practise against bots without an account. Remaining errors count towards the adjusted WPM; race history stays separate from regular practice.",
+          },
+          {
+            title: "From keystroke to result",
+            text: "The React and TypeScript frontend runs on Vercel. Supabase handles accounts, PostgreSQL, avatars and realtime race updates. Practice and races share typing logic and WPM calculations. Edge Functions validate typing events on the server; database operations and Row Level Security control access to rooms and results. Reconnection preserves the shared start time. The application has automated tests using Vitest, Testing Library, PGlite and Playwright.",
+          },
+        ],
+      },
+    ],
   },
   skills: {
     ...content.skills,
