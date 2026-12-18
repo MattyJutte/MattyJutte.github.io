@@ -12,6 +12,7 @@ const geist = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.mattyjutte.nl"),
   title: content.meta.title,
   description: content.meta.description,
   icons: { icon: assetPath("/favicon.svg") },

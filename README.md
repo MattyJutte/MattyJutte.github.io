@@ -97,6 +97,42 @@ Vervang het bestand om een andere foto te gebruiken. Via `profile.photo` in `dat
 
 Het jaartal in de footer wordt bij elke build bijgewerkt. De lettertypes worden lokaal meegeleverd; bezoekers hoeven geen Google Fonts te laden.
 
+## Vindbaar worden in Google
+
+Het eigen domein draait op Vercel. `https://mattyjutte.nl/` verwijst door naar
+`https://www.mattyjutte.nl/`; daarom gebruiken de zoekmachine-instellingen het
+adres met `www`. De GitHub Pages-versie verwijst met dezelfde canonical-link
+naar dat voorkeursadres.
+
+De site bevat een canonical-link naar de homepage, een `robots.txt` die crawlen
+toestaat en een `sitemap.xml` met de homepage. De secties staan op dezelfde pagina
+en hebben daarom geen losse sitemapvermelding. De Nederlandse inhoud staat al in
+de gebouwde HTML, zodat zoekmachines die zonder JavaScript kunnen lezen.
+
+Het Google Search Console-bestand staat in
+`public/google96ecee842afaf42c.html` en wordt ongewijzigd meegepubliceerd. Laat dit
+bestand ook na de verificatie staan, zodat Google het eigendom kan blijven controleren.
+
+Na publicatie:
+
+1. Open <https://www.mattyjutte.nl/google96ecee842afaf42c.html> en controleer dat
+   de tekst `google-site-verification: google96ecee842afaf42c.html` verschijnt.
+2. Open [Google Search Console](https://search.google.com/search-console), kies de
+   URL-prefixproperty `https://www.mattyjutte.nl/` en klik bij de methode
+   **HTML-bestand** op **Verifiëren**.
+3. Dien bij **Sitemaps** de URL `https://www.mattyjutte.nl/sitemap.xml` in.
+4. Inspecteer `https://www.mattyjutte.nl/` via de bovenste zoekbalk en klik op
+   **Indexering aanvragen**.
+
+Gebruik voor dit HTML-bestand de URL-prefixproperty met `https://www.`. Een
+Domain-property zoals `mattyjutte.nl` vereist DNS-verificatie. Google volgt bij
+de HTML-bestandsverificatie geen redirects, dus het adres zonder `www` is voor
+deze methode niet geschikt zolang het wordt doorgestuurd.
+
+Google bepaalt zelf of en wanneer de pagina wordt opgenomen. Dat kan dagen tot
+weken duren; verificatie of een sitemap garandeert geen opname of hoge positie.
+Zie [Googles uitleg over indexering aanvragen](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
+
 ## Stap voor stap naar GitHub Pages
 
 ### 1. Maak de repository aan (als die nog niet bestaat)
