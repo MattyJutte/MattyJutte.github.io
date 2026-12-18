@@ -112,6 +112,9 @@ de gebouwde HTML, zodat zoekmachines die zonder JavaScript kunnen lezen.
 Het Google Search Console-bestand staat in
 `public/google96ecee842afaf42c.html` en wordt ongewijzigd meegepubliceerd. Laat dit
 bestand ook na de verificatie staan, zodat Google het eigendom kan blijven controleren.
+Vercel serveert dit statische HTML-bestand op een pad zonder `.html`. De gerichte
+rewrite in `vercel.json` maakt het oorspronkelijke Google-adres rechtstreeks
+bereikbaar, zonder redirect. GitHub Pages serveert het originele bestand zelf.
 
 Na publicatie:
 
