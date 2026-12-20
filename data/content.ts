@@ -250,8 +250,8 @@ export const content = {
     workTitle: "Werkervaring",
     educationTitle: "Opleiding",
     journey: {
-      label: "EEN PAD IN BEWEGING",
-      hint: "Eén tijdlijn voor werk en studie. Scroll verder en de volgende halte licht vanzelf op.",
+      label: "MIJN JAREN IN BEELD",
+      hint: "Eén jaarschaal voor werk en studie. De lengte van elke balk laat de duur zien. Klap een rij open voor het verhaal erbij.",
       reverse: "Keer de tijd om",
       oldestFirst: "TOEN → NU",
       newestFirst: "NU → TOEN",
@@ -261,7 +261,7 @@ export const content = {
       {
         title: "Stagiair",
         organization: "Competa IT BV",
-        timelineOrder: 5,
+        timeline: { start: "2026-08-31", end: null as string | null },
         period: "31 augustus 2026 — heden",
         description:
           "Mijn kennis van Software Engineering in de praktijk brengen.",
@@ -272,16 +272,16 @@ export const content = {
       {
         title: "Afwasser / kok",
         organization: "Restaurant Pex",
-        timelineOrder: 2,
+        timeline: { start: "2023-05", end: null as string | null },
         period: "05-2023 — heden",
         description:
           "Omgaan met collega’s en klanten, samenwerken en het overzicht bewaren onder druk.",
-        current: false,
+        current: true,
       },
       {
         title: "Medewerker skiafdeling",
         organization: "De Uithof",
-        timelineOrder: 1,
+        timeline: { start: "2022-11", end: "2023-04" },
         period: "11-2022 — 04-2023",
         description:
           "Klanten voorzien van skispullen en zorgen voor het onderhoud van de skibaan.",
@@ -292,7 +292,7 @@ export const content = {
       {
         title: "Software Engineering",
         organization: "De Haagse Hogeschool · Den Haag",
-        timelineOrder: 4,
+        timeline: { start: "2024", end: null as string | null },
         period: "2024 — heden · 3e studiejaar",
         description: "Propedeusediploma behaald en twee studiejaren afgerond.",
         detail: "Propedeuse behaald",
@@ -300,8 +300,8 @@ export const content = {
       {
         title: "Havo",
         organization: "Dalton Den Haag",
-        timelineOrder: 3,
-        period: "Geslaagd in 2024",
+        timeline: { start: "2019", end: "2024" },
+        period: "2019 — 2024 · Diploma behaald",
         description:
           "Technische vakken: scheikunde, natuurkunde, wiskunde B en biologie.",
         detail: "Gemiddeld eindexamencijfer: 7,7",
@@ -631,8 +631,8 @@ export const englishContent: SiteContent = {
     workTitle: "Work experience",
     educationTitle: "Education",
     journey: {
-      label: "A PATH IN MOTION",
-      hint: "One timeline for work and study. Scroll on and the next stop lights up automatically.",
+      label: "MY YEARS AT A GLANCE",
+      hint: "One year scale for work and study. Each bar shows how long a period lasted. Open a row for the story behind it.",
       reverse: "Reverse time",
       oldestFirst: "THEN → NOW",
       newestFirst: "NOW → THEN",
@@ -673,7 +673,7 @@ export const englishContent: SiteContent = {
       {
         ...content.experience.education[1],
         title: "Secondary school (HAVO)",
-        period: "Graduated in 2024",
+        period: "2019 — 2024 · Graduated",
         description:
           "Science subjects: chemistry, physics, mathematics B and biology.",
         detail: "Average final exam grade: 7.7",

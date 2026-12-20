@@ -18,7 +18,13 @@ import { SportStory } from "@/components/sport-story";
 import { Projects } from "@/components/projects";
 import { useLanguage } from "@/lib/use-language";
 
-export function Portfolio({ cvAvailable }: { cvAvailable: boolean }) {
+export function Portfolio({
+  cvAvailable,
+  timelineDate,
+}: {
+  cvAvailable: boolean;
+  timelineDate: string;
+}) {
   const { language, setLanguage, content: c } = useLanguage();
   return (
     <>
@@ -236,7 +242,7 @@ export function Portfolio({ cvAvailable }: { cvAvailable: boolean }) {
         >
           <div className="container">
             <SectionHeading {...c.experience} id="experience-title" />
-            <JourneyTimeline />
+            <JourneyTimeline initialDate={timelineDate} />
           </div>
         </section>
 

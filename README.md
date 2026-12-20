@@ -93,7 +93,27 @@ Een dunne balk bovenaan volgt de leesvoortgang. Hobbykaartjes en de foto reagere
 
 De skills-sectie is een interactief **skill-universum**: vier categorieën liggen rond een MJ-kern met bewegende lichtbanen en een lichtsignaal naar de geselecteerde categorie. Klik of tik op een categorie om de bijbehorende skills en uitleg te bekijken. Tab en Enter werken ook; met de pijltjestoetsen, Home en End verplaats je de selectie. De pijlen onder het detailpaneel bieden dezelfde bediening. De pauzeknop, Rustige weergave en de systeemvoorkeur voor minder beweging stoppen de decoratieve animatie. Buiten beeld en in een verborgen tabblad pauzeert die automatisch. Zonder JavaScript en bij afdrukken blijven alle skilllijsten leesbaar. De teksten staan in `skills.universe` in beide taalversies van `data/content.ts`; de vier bestaande categorieën staan in `skills.groups`. Component en stijlen staan in `components/skill-universe.tsx` en `components/skill-universe.css`.
 
-Bij **Ervaring** delen werkervaring (links) en opleiding (rechts) één centrale tijdlijn. Het station rond het midden van het scherm licht automatisch op tijdens het scrollen: de kaart, verbinding en marker krijgen samen een paarse gloed. Klikken is niet nodig. Op mobiel staat de balk links en heeft iedere kaart een categorielabel. **Keer de tijd om** wisselt tussen oudste en nieuwste stap bovenaan. `timelineOrder` in de werk- en opleidingsgegevens bepaalt de gedeelde volgorde; de zichtbare datumteksten blijven onafhankelijk daarvan. Alle inhoud blijft tegelijk leesbaar, ook zonder JavaScript en bij afdrukken. Rustige weergave en minder beweging schakelen de animatie uit terwijl de actieve halte nog steeds met scrollen meewisselt. Er zijn geen doorlopende animatielussen; scrollupdates stoppen buiten beeld en in verborgen tabbladen. De teksten staan in `experience.journey` in beide taalversies; implementatie en stijlen staan in `components/journey-timeline.tsx` en `components/journey-timeline.css`.
+Bij **Ervaring** delen werkervaring en opleiding één horizontale jaarschaal. Elke
+compacte rij heeft een balk op de werkelijke begin- en eindpositie: havo van 2019
+tot 2024 beslaat vijf jaar, De Uithof van november 2022 tot en met april 2023 een
+half jaar. Overlap blijft zichtbaar. De toelichting klap je per rij open, ook met
+het toetsenbord en zonder JavaScript. **Keer de tijd om** spiegelt de jaarschaal
+en keert de volgorde binnen beide groepen om; de balklengtes blijven gelijk.
+
+De velden `timeline.start` en `timeline.end` in `data/content.ts` bepalen positie,
+duur en volgorde. Gebruik `YYYY`, `YYYY-MM` of `YYYY-MM-DD`; `end: null` betekent
+lopend. Bij alleen jaartallen worden jaargrenzen gebruikt, zonder onbekende
+maanden te verzinnen. Een opgegeven eindmaand telt volledig mee. Alle jaren
+hebben dezelfde breedte en alle maanden zijn één twaalfde daarvan. De zichtbare
+datumtekst staat in `period`. Pex loopt sinds mei 2023 tot heden, zoals bevestigd
+door de eigenaar. De Engelse inhoud erft dezelfde datums.
+
+Lopende balken sluiten aan op **Nu** en volgen de actuele datum in Nederland;
+zonder JavaScript geldt de bouwdatum. De eerste weergave gebruikt de serverdatum
+om hydratatieverschillen te voorkomen. Op mobiel staan titel en organisatie boven
+de balk, met behoud van dezelfde schaal en zonder horizontaal scrollen.
+De implementatie staat in `components/journey-timeline.tsx`, de stijlen in
+`components/journey-timeline.css` en de schaalberekening in `lib/journey.ts`.
 
 **Mijn speelveld** vertelt bij **Meer dan alleen code** het persoonlijke sportverhaal: Wilhelmus (6–9), golf vanaf 9 met lessen tot 13, tennis vanaf 14 en de huidige combinatie van tennis en de sportschool. De leeftijdknoppen veranderen de illustratie en het verhaal; pijltjestoetsen, Home en End werken ook. Een tik op de bal of het gewicht speelt één korte beweging. Die stopt buiten beeld, in een verborgen tabblad, met Rustige weergave of bij minder beweging; de fases blijven dan bruikbaar als stilbeeld. De golffase opent ook de bestaande minigolf. Gamen en films staan er als twee compacte hobbykaarten onder. Alle fases blijven leesbaar zonder JavaScript en bij afdrukken. Teksten staan in `personal.sports`, overige hobby’s in `personal.hobbies`, met beide taalversies in `data/content.ts`. Leeftijd 19 en “bijna twee jaar” zijn de opgegeven momentopname; werk die teksten later handmatig bij. Component en stijlen staan in `components/sport-story.tsx` en `components/sport-story.css`.
 

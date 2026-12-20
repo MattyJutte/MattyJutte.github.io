@@ -21,5 +21,10 @@ export default function Home() {
   const cvAvailable = existsSync(
     path.join(process.cwd(), "public", content.profile.cvPath),
   );
-  return <Portfolio cvAvailable={cvAvailable} />;
+  return (
+    <Portfolio
+      cvAvailable={cvAvailable}
+      timelineDate={new Date().toISOString().slice(0, 10)}
+    />
+  );
 }

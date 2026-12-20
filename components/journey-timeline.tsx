@@ -1,160 +1,86 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { Icon } from "@/components/icon";
 import { useLanguage } from "@/lib/use-language";
+import {
+  durationLabel,
+  periodRange,
+  rangePosition,
+  yearPoint,
+} from "@/lib/journey";
 import "./journey-timeline.css";
 
-export function JourneyTimeline() {
-  const { content } = useLanguage();
+function currentDate() {
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Amsterdam",
+  }).format(new Date());
+}
+
+function subscribeToDate(onChange: () => void) {
+  // Keep ongoing periods current, including a tab left open over New Year.
+  const timer = window.setInterval(onChange, 60 * 60 * 1000);
+  window.addEventListener("focus", onChange);
+  return () => {
+    window.clearInterval(timer);
+    window.removeEventListener("focus", onChange);
+  };
+}
+
+export function JourneyTimeline({ initialDate }: { initialDate: string }) {
+  const { content, language } = useLanguage();
+  const today = useSyncExternalStore(
+    subscribeToDate,
+    currentDate,
+    () => initialDate,
+  );
   const experience = content.experience;
   const labels = experience.journey;
   const [reversed, setReversed] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
-  const root = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
   const id = useId();
 
-  const steps = useMemo(() => {
-    const combined = [
-      ...experience.jobs.map((job, index) => ({
-        ...job,
-        id: `work-${index}`,
-        side: "work" as const,
-        category: experience.workTitle,
-        icon: "briefcase",
-      })),
-      ...experience.education.map((education, index) => ({
-        ...education,
-        id: `education-${index}`,
-        side: "education" as const,
-        category: experience.educationTitle,
-        icon: "graduation",
-      })),
-    ].sort((a, b) => a.timelineOrder - b.timelineOrder);
-    return reversed ? combined.reverse() : combined;
-  }, [experience, reversed]);
-
-  useEffect(() => {
-    const element = root.current;
-    const timeline = track.current;
-    if (!element || !timeline) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let visible = false;
-    let needsMeasure = true;
-    let first = 32;
-    let length = 0;
-    let lastActive: string | null | undefined;
-    let stops: { element: HTMLElement; id: string; offset: number }[] = [];
-
-    function measure() {
-      const top = timeline!.getBoundingClientRect().top;
-      stops = Array.from(
-        timeline!.querySelectorAll<HTMLElement>(".journey-stop"),
-      ).map((stop) => {
-        const station = stop
-          .querySelector(".journey-station")!
-          .getBoundingClientRect();
-        return {
-          element: stop,
-          id: stop.dataset.step!,
-          offset: station.top + station.height / 2 - top,
-        };
-      });
-      first = stops[0]?.offset ?? 32;
-      length = Math.max(0, (stops[stops.length - 1]?.offset ?? first) - first);
-      timeline!.style.setProperty("--journey-start", `${first}px`);
-      timeline!.style.setProperty("--journey-length", `${length}px`);
-    }
-
-    function draw() {
-      frame = 0;
-      if (needsMeasure) {
-        measure();
-        needsMeasure = false;
-      }
-      if (document.hidden) return;
-      const rect = timeline!.getBoundingClientRect().top;
-      const readingLine = window.innerHeight * 0.52;
-      const distance = readingLine - rect;
-      const progress = Math.max(
-        0,
-        Math.min(1, (distance - first) / (length || 1)),
-      );
-      timeline!.style.setProperty("--journey-progress", String(progress));
-
-      // Scroll only changes the active card when another station becomes nearest.
-      // Reduced motion keeps this selection and disables CSS transitions instead.
-      let nearest: (typeof stops)[number] | undefined;
-      for (const stop of stops) {
-        stop.element.dataset.reached = String(stop.offset <= distance + 1);
-        if (
-          !nearest ||
-          Math.abs(stop.offset - distance) < Math.abs(nearest.offset - distance)
-        )
-          nearest = stop;
-      }
-      const next = visible ? (nearest?.id ?? null) : null;
-      if (next !== lastActive) {
-        lastActive = next;
-        setActive(next);
-      }
-    }
-
-    function schedule(measureAgain = false) {
-      needsMeasure ||= measureAgain;
-      if (!frame) frame = requestAnimationFrame(draw);
-    }
-
-    function refresh() {
-      element!.dataset.motion = String(
-        !motion.matches &&
-          !document.hidden &&
-          !document.documentElement.classList.contains("discovery-quiet"),
-      );
-      if (!document.hidden) schedule();
-    }
-
-    function scroll() {
-      if (visible && !document.hidden) schedule();
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      schedule(true);
-    });
-    const resize = new ResizeObserver(() => schedule(true));
-    observer.observe(timeline);
-    resize.observe(timeline);
-    window.addEventListener("scroll", scroll, { passive: true });
-    window.addEventListener("resize", refresh);
-    window.addEventListener("portfolio-quiet-change", refresh);
-    document.addEventListener("visibilitychange", refresh);
-    motion.addEventListener("change", refresh);
-    refresh();
-
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      resize.disconnect();
-      window.removeEventListener("scroll", scroll);
-      window.removeEventListener("resize", refresh);
-      window.removeEventListener("portfolio-quiet-change", refresh);
-      document.removeEventListener("visibilitychange", refresh);
-      motion.removeEventListener("change", refresh);
-    };
-  }, [steps]);
+  const groups = [
+    {
+      key: "work",
+      title: experience.workTitle,
+      icon: "briefcase",
+      items: experience.jobs,
+    },
+    {
+      key: "education",
+      title: experience.educationTitle,
+      icon: "graduation",
+      items: experience.education,
+    },
+  ].map((group) => ({
+    ...group,
+    items: group.items
+      .map((item, index) => ({
+        ...item,
+        id: `${group.key}-${index}`,
+        ...periodRange(item.timeline, today),
+      }))
+      .sort((a, b) => (reversed ? b.start - a.start : a.start - b.start)),
+  }));
+  const periods = groups.flatMap((group) => group.items);
+  const firstYear = Math.floor(
+    Math.min(...periods.map((period) => period.start)),
+  );
+  const now = yearPoint(today);
+  const lastYear = Math.max(now, ...periods.map((period) => period.end));
+  const span = lastYear - firstYear;
+  const position = (date: number) =>
+    ((reversed ? lastYear - date : date - firstYear) / span) * 100;
+  const years = Array.from(
+    { length: Math.floor(lastYear) - firstYear + 1 },
+    (_, index) => firstYear + index,
+  );
+  // Avoid overlapping the current-year label and "Now" early in the year.
+  const labeledYears = years.filter((year) => lastYear - year >= 0.55);
 
   return (
-    <div
-      className="journey"
-      ref={root}
-      data-motion="false"
-      data-reversed={reversed}
-      data-active={active ?? undefined}
-    >
-      <div className="journey-toolbar" data-reveal>
+    <div className="journey" data-reversed={reversed}>
+      <div className="journey-toolbar">
         <div>
           <p className="eyebrow">MJ / {labels.label}</p>
           <p className="journey-hint">{labels.hint}</p>
@@ -165,77 +91,142 @@ export function JourneyTimeline() {
           aria-pressed={reversed}
           onClick={() => setReversed(!reversed)}
         >
-          <span aria-hidden="true">↕</span> {labels.reverse}
+          <span aria-hidden="true">↔</span> {labels.reverse}
         </button>
       </div>
-      <div className="journey-headings">
-        <h3 className="journey-heading journey-heading-work">
-          <Icon name="briefcase" size={22} />
-          {experience.workTitle}
-        </h3>
+
+      <div className="journey-axis" aria-hidden="true">
         <span className="journey-direction">
           {reversed ? labels.newestFirst : labels.oldestFirst}
         </span>
-        <h3 className="journey-heading journey-heading-education">
-          <Icon name="graduation" size={22} />
-          {experience.educationTitle}
-        </h3>
-      </div>
-      <div className="journey-track" ref={track}>
-        <div className="journey-rail" aria-hidden="true">
-          <span className="journey-fill" />
-          <span className="journey-cursor" />
-        </div>
-        <ol className="journey-stops">
-          {steps.map((step) => (
-            <li
-              className="journey-stop"
-              key={step.id}
-              data-step={step.id}
-              data-side={step.side}
-              data-active={active === step.id}
-              data-reached="false"
-              data-current={"current" in step && step.current}
-              aria-current={active === step.id ? "step" : undefined}
+        <div className="journey-scale">
+          {labeledYears.map((year) => (
+            <span
+              key={year}
+              className="journey-year"
+              data-first={year === firstYear}
+              style={{ left: `${position(year)}%` }}
             >
-              <span className="journey-connector" aria-hidden="true" />
-              <span className="journey-station" aria-hidden="true">
-                <span className="journey-marker" />
-              </span>
-              <article
-                className="journey-stop-copy"
-                aria-labelledby={`${id}-${step.id}`}
-              >
-                <p className="journey-category">
-                  <Icon name={step.icon} size={14} />
-                  {step.category}
-                </p>
-                <p className="journey-period">
-                  {step.period}
-                  {"current" in step && step.current && (
-                    <span className="journey-current">{labels.current}</span>
-                  )}
-                </p>
-                <h4 id={`${id}-${step.id}`}>{step.title}</h4>
-                <p className="journey-organization">{step.organization}</p>
-                <p className="journey-description">{step.description}</p>
-                {"href" in step && step.href && (
-                  <a className="text-link" href={step.href}>
-                    {step.linkLabel}
-                    <Icon name="arrowUpRight" size={15} />
-                  </a>
-                )}
-                {"detail" in step && (
-                  <span className="education-detail">
-                    <Icon name="check" size={14} />
-                    {step.detail}
-                  </span>
-                )}
-              </article>
-            </li>
+              {year}
+            </span>
           ))}
-        </ol>
+          <span
+            className="journey-year journey-now"
+            style={{ left: `${position(lastYear)}%` }}
+          >
+            {labels.current}
+          </span>
+        </div>
       </div>
+      <p className="sr-only" role="status">
+        {language === "nl"
+          ? `Jaarschaal van ${firstYear} tot nu (${today.slice(0, 4)}). ${reversed ? "Nieuwste eerst." : "Oudste eerst."}`
+          : `Year scale from ${firstYear} to now (${today.slice(0, 4)}). ${reversed ? "Newest first." : "Oldest first."}`}
+      </p>
+
+      {groups.map((group) => (
+        <section
+          key={group.key}
+          className="journey-group"
+          data-side={group.key}
+          aria-labelledby={`${id}-${group.key}`}
+        >
+          <h3 className="journey-heading" id={`${id}-${group.key}`}>
+            <Icon name={group.icon} size={19} />
+            {group.title}
+          </h3>
+          <ol className="journey-stops">
+            {group.items.map((step) => {
+              const range = rangePosition(
+                step.start,
+                step.end,
+                firstYear,
+                lastYear,
+                reversed,
+              );
+              const duration = durationLabel(step.start, step.end, language);
+              return (
+                <li className="journey-stop" key={step.id} data-step={step.id}>
+                  <details className="journey-card">
+                    <summary className="journey-summary">
+                      <span className="journey-summary-copy">
+                        <strong className="journey-title">{step.title}</strong>
+                        <span className="journey-organization">
+                          {step.organization}
+                        </span>
+                      </span>
+                      <span className="journey-range">
+                        <span
+                          className="journey-range-drawing"
+                          aria-hidden="true"
+                        >
+                          {years.map((year) => (
+                            <span
+                              className="journey-guide"
+                              key={year}
+                              style={{ left: `${position(year)}%` }}
+                            />
+                          ))}
+                          <span className="journey-range-baseline" />
+                          <span
+                            className="journey-duration-bar"
+                            data-current={step.ongoing}
+                            data-start={step.start}
+                            data-end={step.end}
+                            style={{
+                              left: `${range.left}%`,
+                              width: `${range.width}%`,
+                            }}
+                          >
+                            <span className="journey-range-start" />
+                            <span className="journey-range-end" />
+                          </span>
+                        </span>
+                        <span className="journey-period">
+                          <span>{step.period}</span>
+                          <span className="journey-duration">
+                            {duration}
+                            {step.ongoing && (
+                              <span className="journey-current">
+                                {labels.current}
+                              </span>
+                            )}
+                          </span>
+                        </span>
+                      </span>
+                      <Icon
+                        name="chevronRight"
+                        size={17}
+                        className="journey-expand"
+                      />
+                    </summary>
+                    <div className="journey-description">
+                      <p>{step.description}</p>
+                      {"href" in step && step.href && (
+                        <a className="text-link" href={step.href}>
+                          {step.linkLabel}
+                          <Icon name="arrowUpRight" size={15} />
+                        </a>
+                      )}
+                      {"detail" in step && (
+                        <span className="education-detail">
+                          <Icon name="check" size={14} />
+                          {step.detail}
+                        </span>
+                      )}
+                    </div>
+                  </details>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+      <p className="journey-footnote">
+        {language === "nl"
+          ? "Eén jaar heeft overal dezelfde breedte. Periodes kunnen tegelijk lopen."
+          : "One year has the same width throughout. Periods can overlap."}
+      </p>
       <noscript>
         <style>{`.journey-reverse{display:none!important}`}</style>
       </noscript>
