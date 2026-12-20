@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.mattyjutte.nl"),
   title: content.meta.title,
   description: content.meta.description,
+  referrer: "no-referrer",
   icons: { icon: assetPath("/favicon.svg") },
   openGraph: {
     title: content.meta.title,

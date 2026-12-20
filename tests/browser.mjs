@@ -193,6 +193,10 @@ try {
     );
 
     // A full actual UI round, including drag input and closing/resuming a rolling ball.
+    await page
+      .locator(".sport-chapter-button")
+      .filter({ hasText: "Golf" })
+      .click();
     await page.getByRole("button", { name: /Een rondje minigolf/ }).click();
     await page.locator(".golf-course").waitFor();
     const surface = await page.locator(".golf-course").boundingBox();
@@ -513,6 +517,10 @@ try {
     );
     await p.screenshot({ path: `${output}/mobile-${width}-lab.png` });
     await close(p);
+    await p
+      .locator(".sport-chapter-button")
+      .filter({ hasText: "Golf" })
+      .click();
     await p.getByRole("button", { name: /Een rondje minigolf/ }).click();
     await p.locator(".golf-course").waitFor();
     await fits(p, `mobile ${width}px golf fits`);
@@ -542,7 +550,7 @@ try {
     await p.getByRole("button", { name: "Switch to English" }).click();
     await p.locator(".theme-button").click();
     await openBook(p);
-    await p.locator("summary").click();
+    await p.locator("dialog summary").click();
     await p.getByRole("button", { name: "Secret Arcade", exact: true }).click();
     await p.locator(".reaction-target").waitFor();
     check(

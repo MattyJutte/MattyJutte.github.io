@@ -282,6 +282,14 @@ export function Portfolio({ cvAvailable }: { cvAvailable: boolean }) {
               {c.profile.email}
             </a>
             <CopyEmail email={c.profile.email} labels={c.ui} />
+            <p className="contact-privacy">
+              {language === "nl"
+                ? "Mail alleen wat nodig is voor je vraag. "
+                : "Only include what is needed for your question. "}
+              <a href={assetPath("/privacy/")}>
+                {language === "nl" ? "Privacy & cookies" : "Privacy & cookies"}
+              </a>
+            </p>
             <div className="contact-socials">
               <span>{c.contact.socialLabel}</span>
               <a
@@ -318,10 +326,18 @@ export function Portfolio({ cvAvailable }: { cvAvailable: boolean }) {
           <p>{c.footer.note}</p>
           <FooterRobot />
         </div>
-        <a href="#boven" className="text-link">
-          {c.ui.backToTop}
-          <Icon name="arrowUp" size={16} />
-        </a>
+        <nav
+          className="footer-links"
+          aria-label={language === "nl" ? "Footerlinks" : "Footer links"}
+        >
+          <a href={assetPath("/privacy/")} className="text-link">
+            Privacy & cookies
+          </a>
+          <a href="#boven" className="text-link">
+            {c.ui.backToTop}
+            <Icon name="arrowUp" size={16} />
+          </a>
+        </nav>
       </footer>
     </>
   );

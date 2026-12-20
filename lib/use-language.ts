@@ -47,7 +47,9 @@ function setLanguage(language: Language) {
   window.dispatchEvent(new Event(changeEvent));
 }
 
-export function useLanguage() {
+export function useLanguage(
+  pageMetadata?: Record<Language, { title: string; description: string }>,
+) {
   const language = useSyncExternalStore(
     subscribe,
     getLanguage,
@@ -58,19 +60,20 @@ export function useLanguage() {
   useEffect(() => {
     // Ook schermlezers, de browsertitel en paginabeschrijvingen volgen de taal.
     document.documentElement.lang = language;
-    document.title = content.meta.title;
+    const meta = pageMetadata?.[language] ?? content.meta;
+    document.title = meta.title;
     const metadata = {
-      'meta[name="description"]': content.meta.description,
-      'meta[property="og:title"]': content.meta.title,
-      'meta[property="og:description"]': content.meta.description,
+      'meta[name="description"]': meta.description,
+      'meta[property="og:title"]': meta.title,
+      'meta[property="og:description"]': meta.description,
       'meta[property="og:locale"]': language === "en" ? "en_GB" : "nl_NL",
-      'meta[name="twitter:title"]': content.meta.title,
-      'meta[name="twitter:description"]': content.meta.description,
+      'meta[name="twitter:title"]': meta.title,
+      'meta[name="twitter:description"]': meta.description,
     };
     for (const [selector, value] of Object.entries(metadata)) {
       document.querySelector(selector)?.setAttribute("content", value);
     }
-  }, [language, content]);
+  }, [language, content, pageMetadata]);
 
   return { language, setLanguage, content };
 }

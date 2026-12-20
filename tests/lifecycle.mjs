@@ -12,6 +12,10 @@ try {
   });
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(url);
+  await page
+    .locator(".sport-chapter-button")
+    .filter({ hasText: "Golf" })
+    .click();
   await page.getByRole("button", { name: /Een rondje minigolf/ }).click();
   await page.locator(".golf-course").waitFor();
   await page.getByRole("button", { name: /^Slaan/ }).click();
@@ -54,7 +58,7 @@ try {
   console.log("PASS reset discards cached golf session without a page reload");
   await page.keyboard.press("Escape");
   await page.locator(".discovery-book-button").click();
-  await page.locator("summary").click();
+  await page.locator("dialog summary").click();
   await page
     .getByRole("button", { name: "Geheime Arcade", exact: true })
     .click();
@@ -75,6 +79,7 @@ try {
     const p = await context.newPage();
     p.on("pageerror", (error) => errors.push(error.message));
     await p.goto(url);
+    await p.locator(".sport-chapter-button").filter({ hasText: "Golf" }).tap();
     await p.getByRole("button", { name: /Een rondje minigolf/ }).tap();
     await p.locator(".golf-course").waitFor();
     await p.locator(".golf-course").scrollIntoViewIfNeeded();

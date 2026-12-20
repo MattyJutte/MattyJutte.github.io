@@ -1,5 +1,13 @@
 # Portfolio — Matty Jutte
 
+De privacy- en cookiepagina staat op `/privacy/`, in Nederlands en Engels, met
+een knop om alleen de lokale portfolio-opslag te wissen. Zie
+[de beoordeling van de twintig privacy-/juridische punten](COMPLIANCE_REVIEW.md)
+voor de uitgevoerde controles, toepasselijkheid en resterende hosting-/mailvragen.
+Afgeronde contactmails over dit portfolio verwijdert de beheerder zelf binnen een
+jaar. Browseropslag wissen verwijdert geen e-mail. Bij nieuwe diensten of trackers
+moet de privacytekst opnieuw worden beoordeeld.
+
 Een Nederlands- en Engelstalige portfolio met Next.js App Router, TypeScript en Tailwind CSS. Donker thema als standaard, een opgeslagen licht/donker-voorkeur, responsive navigatie en subtiele scrollanimaties. De website wordt volledig statisch naar `out/` geëxporteerd. GitHub Pages houdt de site online, ook als je laptop uitstaat.
 
 ## Lokaal starten
@@ -31,7 +39,7 @@ Alle website-inhoud staat in **[`data/content.ts`](data/content.ts)**. Je hoeft 
 | Naam, e-mail, LinkedIn en GitHub       | `profile`                         |
 | Beschikbaarheidsbadge verbergen        | `profile.availableForWork: false` |
 | Introductie                            | `hero`                            |
-| Projecten, screenshots en links         | `projects`                        |
+| Projecten, screenshots en links        | `projects`                        |
 | Persoonlijke introductie               | `about`                           |
 | Stageperiode en technische basis       | `internship`                      |
 | Skills toevoegen of verwijderen        | `skills.groups[].items`           |
