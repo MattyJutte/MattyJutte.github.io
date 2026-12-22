@@ -1,3 +1,6 @@
+export const privacyNoticeKey = "portfolio-privacy-notice-v1";
+export const privacyStorageEvent = "portfolio-privacy-storage-change";
+
 export const privacyMetadata = {
   nl: {
     title: "Privacy & cookies — Matty Jutte",
@@ -12,6 +15,11 @@ export const privacyMetadata = {
 };
 
 export const portfolioStorage = [
+  {
+    key: privacyNoticeKey,
+    nl: "Onthoudt dat je de melding over cookies en lokale opslag hebt gesloten.",
+    en: "Remembers that you dismissed the cookies and local storage notice.",
+  },
   {
     key: "portfolio-theme",
     nl: "Je gekozen lichte of donkere weergave.",

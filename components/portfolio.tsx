@@ -17,6 +17,7 @@ import { JourneyTimeline } from "@/components/journey-timeline";
 import { SportStory } from "@/components/sport-story";
 import { Projects } from "@/components/projects";
 import { useLanguage } from "@/lib/use-language";
+import { PrivacyNotice } from "@/components/privacy-notice";
 
 export function Portfolio({
   cvAvailable,
@@ -345,6 +346,7 @@ export function Portfolio({
           </a>
         </nav>
       </footer>
+      <PrivacyNotice language={language} />
     </>
   );
 }

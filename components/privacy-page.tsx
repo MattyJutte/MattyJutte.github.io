@@ -2,7 +2,12 @@
 
 import { useRef, useState } from "react";
 import { content } from "@/data/content";
-import { portfolioStorage, privacyMetadata } from "@/data/privacy";
+import {
+  portfolioStorage,
+  privacyMetadata,
+  privacyStorageEvent,
+} from "@/data/privacy";
+import { PrivacyNotice } from "@/components/privacy-notice";
 import { assetPath } from "@/lib/asset-path";
 import { resetDiscoveries } from "@/lib/discovery/store";
 import { useLanguage } from "@/lib/use-language";
@@ -21,6 +26,7 @@ export function PrivacyPage() {
     try {
       resetDiscoveries();
       for (const { key } of portfolioStorage) localStorage.removeItem(key);
+      window.dispatchEvent(new Event(privacyStorageEvent));
       setClearStatus("done");
     } catch {
       setClearStatus("failed");
@@ -57,8 +63,8 @@ export function PrivacyPage() {
         <h1>Privacy & cookies</h1>
         <p className="privacy-updated">
           {nl
-            ? "Bijgewerkt op 20 december 2026"
-            : "Updated on 20 December 2026"}
+            ? "Bijgewerkt op 22 december 2026"
+            : "Updated on 22 December 2026"}
         </p>
         <p className="privacy-intro">
           {nl
@@ -157,8 +163,8 @@ export function PrivacyPage() {
           </dl>
           <p>
             {nl
-              ? "Deze opslag heeft geen automatische vervaldatum en blijft staan tot je haar wist of je browser haar opruimt. Omdat ze uitsluitend de gekozen functies onthoudt en je niet volgt, gebruikt deze site geen toestemmingsbanner. Ook zonder browseropslag kun je de site gebruiken; voorkeuren en records worden dan niet onthouden na het bezoek."
-              : "This storage has no automatic expiry and remains until you clear it or your browser removes it. Because it only remembers the features you choose and does not track you, this site does not use a consent banner. You can also use the site without browser storage; preferences and records then do not persist after your visit."}
+              ? "Deze opslag heeft geen automatische vervaldatum en blijft staan tot je haar wist of je browser haar opruimt. De melding over cookies en lokale opslag geeft uitleg. Met ‘Begrepen’ sluit je de melding; je geeft daarmee geen toestemming voor tracking. Ook zonder browseropslag kun je de site gebruiken; voorkeuren en records worden dan niet onthouden na het bezoek."
+              : "This storage has no automatic expiry and remains until you clear it or your browser removes it. The cookies and local storage notice provides information. ‘Got it’ dismisses the notice; it does not give consent to tracking. You can also use the site without browser storage; preferences and records then do not persist after your visit."}
           </p>
           <div className="privacy-clear">
             <button
@@ -177,8 +183,8 @@ export function PrivacyPage() {
             <div id="privacy-clear-confirm" hidden={!confirmClear}>
               <p>
                 {nl
-                  ? "Taal, thema, ontdekkingen en spelrecords wissen? Je huidige weergave blijft tot je de pagina herlaadt. Gegevens van andere toepassingen blijven behouden."
-                  : "Clear language, theme, discoveries and game records? Your current display stays until you reload. Data from other applications is kept."}
+                  ? "Taal, thema, ontdekkingen, spelrecords en de gesloten privacymelding wissen? De melding verschijnt dan opnieuw. Je huidige weergave blijft tot je de pagina herlaadt. Gegevens van andere toepassingen blijven behouden."
+                  : "Clear language, theme, discoveries, game records and the dismissed privacy notice? The notice will appear again. Your current display stays until you reload. Data from other applications is kept."}
               </p>
               <div className="game-actions">
                 <button
@@ -278,6 +284,7 @@ export function PrivacyPage() {
           ← {nl ? "Terug naar mijn portfolio" : "Back to my portfolio"}
         </a>
       </footer>
+      <PrivacyNotice language={language} />
     </>
   );
 }
